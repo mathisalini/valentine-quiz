@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Love Quiz 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="song.mp4" type="audio/mp4">
+</audio>
+
+
+
+<!-- INTRO SCREEN -->
+<div class="card" id="intro">
+  <h1>Hii Jathu 😘</h1>
+  <p style="white-space:pre-line;">
+I made something special just for you 💖
+A few little questions about us…
+Be careful… wrong answers may be judged 👀
+and maybe something important waiting at the end 💖✨
+  </p>
+  <button onclick="startQuiz()">Start our story ❤️</button>
+</div>
+
+<!-- QUIZ -->
+<div class="card hidden" id="card">
+  <h2 id="qno">Question 1</h2>
+  <p id="question">What was your first thought when you saw me?</p>
+  <div id="options"></div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup hidden">
+  <div class="popup-content" id="popupText"></div>
+</div>
+
+<script>
+
+const optionsDiv=document.getElementById("options");
+
+/* start quiz */
+function startQuiz(){
+
+  /* start music */
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.4;   // softer romantic volume
+  music.play();
+
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("card").classList.remove("hidden");
+  loadQ1();
+}
+
+/* floating background hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="bg-heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+
+/* heart particles */
+function hearts(amount=20){
+ for(let i=0;i<amount;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3000);
+ }
+}
+
+/* heart bloom */
+function heartBloom(){
+ for(let i=0;i<120;i++){
+  const h=document.createElement("div");
+  h.className="heart bloom";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top=Math.random()*100+"vh";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+ }
+}
+
+/* typing effect */
+function typeText(el,text){
+ let i=0;
+ el.innerHTML="";
+ const t=setInterval(()=>{
+  el.innerHTML+=text.charAt(i);
+  i++;
+  if(i>=text.length) clearInterval(t);
+ },40);
+}
+
+/* popup */
+function showPopup(msg,next=null,heart=false){
+ const popup=document.getElementById("popup");
+ document.getElementById("popupText").innerText=msg;
+ popup.classList.remove("hidden");
+ if(heart) hearts();
+
+ setTimeout(()=>{
+  popup.classList.add("hidden");
+  if(next) next();
+ },3000);
+}
+
+/* render options */
+function renderOptions(arr,fn){
+ optionsDiv.innerHTML="";
+ arr.forEach(o=>{
+  const b=document.createElement("button");
+  b.innerText=o;
+  b.onclick=()=>fn(o);
+  optionsDiv.appendChild(b);
+ });
+}
+
+/* load question */
+function loadQ(n,q,opts,fn){
+ document.getElementById("qno").innerText="Question "+n;
+ document.getElementById("question").innerText=q;
+ renderOptions(opts,fn);
+}
+
+/* Q1 */
+function loadQ1(){
+ loadQ(1,"What was your first thought when you saw me?",
+ ["Wow 😍","She’s cute","I want to know her","I was instantly nervous"],
+ a=>{
+   if(a==="Wow 😍"||a==="She’s cute")
+     showPopup("Aww!!! That’s so sweet 🥰💖",q2,true);
+   else
+     showPopup("Ahh… interesting!! 😏✨",q2);
+ });
+}
+
+/* Q2 */
+function q2(){
+ loadQ(2,"What’s my most attractive quality to you?",
+ ["My smile 😊","My personality 💫","My eyes 👀","The way I care about you 💗"],
+ ()=>showPopup("That makes me feel so special 🥹❤️",q3,true));
+}
+
+/* Q3 */
+function q3(){
+ loadQ(3,"What do you love doing with me the most?",
+ ["Talking late at night 🌙","Going out together 👫","Gilma 😅😜","Laughing about random things 😂"],
+ a=>{
+   if(a==="Gilma 😅😜")
+     showPopup("You naughty Jathu 😅😜",q4);
+   else
+     showPopup("Every moment with you is my favorite 💕",q4,true);
+ });
+}
+
+/* Q4 */
+function q4(){
+ loadQ(4,"What’s my love language (in your opinion)?",
+ ["Words of affirmation 💬","Quality time ⏳","Physical touch 🤍","Acts of service 🫶"],
+ ()=>showPopup("You really understand me 🥰❤️",q5,true));
+}
+
+/* Q5 */
+function q5(){
+ loadQ(5,"What do I do that instantly improves your mood?",
+ ["Smile at you 😊","Hug or cuddle you 🤗","Kiss you 😘","Joke with you 😂"],
+ ()=>showPopup("Okay... noted 🥰✨",q6,true));
+}
+
+/* Q6 photo */
+function q6(){
+ document.getElementById("qno").innerText="Question 6";
+ document.getElementById("question").innerHTML=
+ `<img src="photo6.jpeg" class="quiz-img">
+ <p>Where was this picture taken?</p>`;
+
+ renderOptions(
+ ["Colombo, Sri Lanka","Phoenix Mall, Chennai","Park Plaza Hotel, Chennai","Guest house, Motta Madi"],
+ a=>{
+   if(a==="Guest house, Motta Madi")
+     showPopup("Wow… you remember 😍\nThis picture holds so many memories 🥹📸💕",q7,true);
+   else
+     showPopup("😠 Nope! You forgot this one… I’m disappointed 😤");
+ });
+}
+
+/* Q7 */
+function q7(){
+ loadQ(7,"How do you feel when we’re together?",
+ ["Calm and safe 😌","Happy and excited 😄","Loved and appreciated ❤️","All of the above 💯💖"],
+ ()=>showPopup("That’s exactly how love should feel 🥰✨",final,true));
+}
+
+/* FINAL */
+function final(){
+ document.getElementById("card").innerHTML=`
+ <h1>Will you be my Valentine? 💕</h1>
+ <button onclick="yes()">Yes 💖</button>
+ <button id="noBtn" class="noBtn">No 💔</button>
+ `;
+ runawayNo();
+}
+
+function yes(){
+ heartBloom();
+ const popup=document.getElementById("popup");
+ popup.classList.remove("hidden");
+ typeText(
+   document.getElementById("popupText"),
+   "Wow… yahhh!! 😍💘\nYou’re my Valentine!\nThank you for making my life so special ❤️✨"
+ );
+}
+
+function runawayNo(){
+
+  const btn = document.getElementById("noBtn");
+
+  btn.style.position = "fixed";   // IMPORTANT (prevents disappearing)
+  btn.style.zIndex = "999";
+
+  document.addEventListener("mousemove",(e)=>{
+
+    const rect = btn.getBoundingClientRect();
+
+    const btnCenterX = rect.left + rect.width/2;
+    const btnCenterY = rect.top + rect.height/2;
+
+    const distance = Math.hypot(
+      e.clientX - btnCenterX,
+      e.clientY - btnCenterY
+    );
+
+    if(distance < 120){
+
+      const maxX = window.innerWidth - rect.width - 20;
+      const maxY = window.innerHeight - rect.height - 20;
+
+      const newX = Math.random() * maxX;
+      const newY = Math.random() * maxY;
+
+      btn.style.left = newX + "px";
+      btn.style.top = newY + "px";
+    }
+  });
+}
+
+</script>
+</body>
+</html>

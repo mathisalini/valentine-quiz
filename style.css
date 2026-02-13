@@ -1,0 +1,124 @@
+/* BODY — romantic background */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+
+  /* romantic gradient background */
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#ffdde1);
+}
+
+/* MAIN CARD (quiz container) */
+.card{
+  background:white;
+  padding:35px;
+  width:420px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+  position:relative;
+  z-index:10;
+}
+
+/* TITLE */
+h2{
+  margin-top:0;
+}
+
+/* BUTTONS */
+button{
+  padding:12px 18px;
+  margin:8px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.07);
+  background:#ff2f55;
+}
+
+/* SMALLER RUNAWAY NO BUTTON */
+.noBtn{
+  width:120px !important;
+}
+
+/* IMAGE */
+.quiz-img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.popup-content{
+  background:white;
+  padding:25px 30px;
+  border-radius:20px;
+  font-weight:bold;
+  white-space:pre-line;
+}
+
+.hidden{
+  display:none;
+}
+
+/* FLOATING BACKGROUND HEARTS */
+.bg-heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:bgFloat 6s linear forwards;
+  opacity:0.7;
+}
+
+@keyframes bgFloat{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* HEART PARTICLES */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* HEART BLOOM */
+.bloom{
+  animation:bloomAnim 3s ease-out forwards;
+}
+
+@keyframes bloomAnim{
+  from{transform:scale(0);}
+  to{transform:scale(2);opacity:0;}
+}
